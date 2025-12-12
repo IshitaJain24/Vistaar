@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+
+{% block title %}All Schemes - VISTAAR{% endblock %}
+
+{% block content %}
+<section class="results-section" style="padding-top: 10rem !important;">
+    <div class="section-header" style="text-align: center; margin-bottom: 30px;">
+        <h3 style="font-size: 2rem; color: var(--primary);">Full Scheme Catalog</h3>
+        <p style="color: var(--text-muted);">Browse all {{ schemes|length }} government welfare programs available on VISTAAR.</p>
+        
+        <div style="margin-top: 15px; display: flex; gap: 10px; flex-wrap: wrap; justify-content: center;">
+            <button onclick="filterSchemes('all', this)" class="category-filter-btn" data-category="all" style="cursor: pointer; font-size: 0.9rem; padding: 8px 15px; border-radius: 20px; border: 1px solid var(--border); background: var(--bg-card); color: var(--text-main);">Show All</button>
+            
+            {% for cat in categories %}
+            <button onclick="filterSchemes('{{ cat }}', this)" class="category-filter-btn" data-category="{{ cat }}" style="cursor: pointer; font-size: 0.9rem; padding: 8px 15px; border-radius: 20px; border: 1px solid var(--border); background: var(--bg-card); color: var(--text-main);">{{ cat }}</button>
+            {% endfor %}
+        </div>
+    </div>
+
+    <div class="schemes-grid">
+        {% for scheme in schemes %}
+        <div class="scheme-card scheme-item" data-category="{{ scheme.category }}" data-status="green">
+            <div>
+                <span class="badge">{{ scheme.category }}</span>
+                <h3 style="margin: 0 0 10px 0; color: var(--text-main);">{{ scheme.name }}</h3>
+                <p style="font-size: 14px; color: var(--text-muted);">{{ scheme.description }}</p>
+            </div>
+            
+            <button class="particle-btn" style="margin-top: 20px; width: 100%; background-color: var(--primary);"
+               onclick="window.location.href='{{ url_for('guide', scheme_id=scheme.scheme_id) }}'">
+               View Details
+            </button>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+
+<script>
+    function filterSchemes(category, clickedButton) {
+        const items = document.querySelectorAll('.scheme-item');
+        const buttons = document.querySelectorAll('.category-filter-btn');
+        
+        // 1. Update visual active state
+        buttons.forEach(btn => btn.classList.remove('active'));
+        if (clickedButton) {
+            clickedButton.classList.add('active');
+        }
+
+        // 2. Filter the items
+        items.forEach(item => {
+            // Check if category matches or if 'all' is selected
+            if (category === 'all' || item.getAttribute('data-category') === category) {
+                // Use 'grid' for visibility since it's inside a CSS Grid container
+                item.style.display = 'block'; 
+            } else {
+                item.style.display = 'none';
+            }
+        });
+    }
+
+    // Initialize the filter on load
+    document.addEventListener('DOMContentLoaded', () => {
+        const allButton = document.querySelector('.category-filter-btn[data-category="all"]');
+        if (allButton) {
+            filterSchemes('all', allButton);
+        }
+    });
+</script>
+{% endblock %}

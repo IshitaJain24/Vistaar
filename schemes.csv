@@ -1,0 +1,21 @@
+scheme_id,name,description,category,required_income,required_age,required_state,benefit_value
+C001,Pradhan Mantri Awas Yojana (Urban),Housing loan subsidy for urban poor,Housing,300000,18,ANY,267000
+C002,Pradhan Mantri Awas Yojana (Gramin),Financial aid for rural house construction,Housing,150000,18,ANY,120000
+C003,Ayushman Bharat (PM-JAY),Health cover of ₹5 Lakh per family per year,Health,250000,0,ANY,500000
+C004,PM Kisan Samman Nidhi,₹6000 per year income support for farmers,Agriculture,-1,18,ANY,6000
+C005,Pradhan Mantri Mudra Yojana,Loans up to ₹10 Lakh for non-corporate businesses,Business,-1,18,ANY,100000
+C006,Atal Pension Yojana,Social security pension for unorganized sector,Pension,-1,18,ANY,60000
+C007,Sukanya Samriddhi Yojana,Savings scheme for girl child education and marriage,Child Welfare,-1,0,ANY,150000
+C008,National Social Assistance Prog.,Pension for elderly widows and disabled,Social Security,50000,60,ANY,24000
+C009,PM Ujjwala Yojana,Free LPG connection for BPL households,Energy,100000,18,ANY,1600
+C010,PM Fasal Bima Yojana,Crop insurance against natural calamities,Agriculture,-1,18,ANY,50000
+C011,Stand Up India Scheme,Loans for SC/ST and Women entrepreneurs,Business,-1,18,ANY,100000
+C012,PM Kaushal Vikas Yojana,Skill certification and reward scheme,Skill Dev,-1,15,ANY,8000
+C013,Janani Suraksha Yojana,Cash assistance for institutional delivery,Maternity,-1,19,ANY,6000
+C014,Rashtriya Krishi Vikas Yojana,Development of agriculture and allied sectors,Agriculture,-1,18,ANY,10000
+C015,Deen Dayal Upadhyaya Grameen Kaushalya,Skill training for rural youth,Skill Dev,100000,15,ANY,25000
+C016,PM Matru Vandana Yojana,Maternity benefit of ₹5000 for first child,Maternity,-1,19,ANY,5000
+C017,PM Swanidhi,Working capital loan for street vendors,Business,-1,18,ANY,10000
+C018,National Scholarship Portal,Various scholarships for students,Education,200000,5,ANY,20000
+C019,Digital India Internship,Internship for students in NIC and MeitY,Education,-1,18,ANY,10000
+C020,Senior Citizen Savings Scheme,Regular income and safety for seniors,Pension,-1,60,ANY,30000

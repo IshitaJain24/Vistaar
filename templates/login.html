@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}VISTAAR - Login{% endblock %}
+
+{% block content %}
+<section class="results-section" style="max-width: 400px; margin: 0 auto; min-height: 80vh; padding-top: 10rem !important;">
+    
+    <div class="section-header" style="text-align: center; margin-bottom: 30px;">
+        <h3 style="font-size: 2rem; color: var(--primary);">Secure Login</h3>
+        {% if error %}
+            <p style="color: var(--accent); font-weight: 600; margin-top: 10px;">{{ error }}</p>
+        {% else %}
+            <p style="color: var(--text-muted);">Access your personalized scheme dashboard.</p>
+        {% endif %}
+    </div>
+
+    <div style="background: var(--bg-card); padding: 30px; border-radius: 12px; border: 1px solid var(--border); box-shadow: 0 4px 10px rgba(0,0,0,0.05);">
+        
+        <form method="POST" action="{{ url_for('login') }}">
+            
+            <div style="margin-bottom: 20px;">
+                <label style="display:block; font-weight:600; margin-bottom:5px; color: var(--text-main);">Username (Aadhaar/Mobile)</label>
+                <input type="text" name="username" required 
+                       style="width:100%; padding:12px; border:1px solid var(--border); border-radius:6px; background:var(--bg-body); color:var(--text-main); font-size: 1rem;">
+            </div>
+
+            <div style="margin-bottom: 30px;">
+                <label style="display:block; font-weight:600; margin-bottom:5px; color: var(--text-main);">Password</label>
+                <input type="password" name="password" required
+                       style="width:100%; padding:12px; border:1px solid var(--border); border-radius:6px; background:var(--bg-body); color:var(--text-main); font-size: 1rem;">
+            </div>
+
+            <button type="submit" class="particle-btn" style="width:100%; padding:12px; background:var(--primary);">
+                Log In
+            </button>
+        </form>
+
+        <p style="text-align: center; margin-top: 20px; font-size: 0.9rem; color: var(--text-muted);">
+            Don't have an account? <a href="#" style="color: var(--accent); text-decoration: none; font-weight: 600;">Register here</a>
+        </p>
+    </div>
+</section>
+{% endblock %}

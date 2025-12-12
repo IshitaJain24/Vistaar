@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}VISTAAR{% endblock %}</title>
+    
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <script type="text/javascript">
+        function googleTranslateElementInit() {
+            new google.translate.TranslateElement({
+                pageLanguage: 'en',
+                includedLanguages: 'en,hi,mr,bn,gu,ta,te', 
+                layout: google.translate.TranslateElement.InlineLayout.SIMPLE, 
+                autoDisplay: false
+            }, 'google_translate_element');
+        }
+    </script>
+    <script type="text/javascript" src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+</head>
+<body>
+
+    <nav>
+    <a href="{{ url_for('developers') }}" class="brand">
+        <div class="brand-text"><h1>VISTAAR</h1></div>
+    </a>
+    
+        <div class="nav-container">
+            <ul class="nav-links">
+                <li><a href="{{ url_for('home') }}" class="nav-item">Home</a></li>
+                <li><a href="{{ url_for('all_schemes') }}" class="nav-item">Schemes</a></li>
+                <li><a href="{{ url_for('impact') }}" class="nav-item">Impact</a></li>
+                <li><a href="{{ url_for('contact') }}" class="nav-item">Contact</a></li>
+                <li><a href="{{ url_for('track') }}" class="nav-item">Tracker</a></li>
+            </ul>
+        </div>
+        
+        <div class="nav-actions">
+            <div id="google_translate_element"></div>
+
+            <div class="theme-toggle-btn" onclick="toggleTheme()">
+                <div class="theme-knob"></div>
+            </div>
+
+            <div class="mic-btn" onclick="startVoice()">
+                <i class="fa-solid fa-microphone"></i>
+            </div>
+            
+            <a href="{{ url_for('login') }}" class="btn-login">Login</a>
+        </div>
+    </nav>
+
+    {% block content %}{% endblock %}
+
+    <div class="footer-canvas">
+        <canvas id="particle-canvas"></canvas>
+    </div>
+
+    <div class="voice-overlay" id="voice-overlay" onclick="stopVoice()">
+        <div class="mic-icon-large"><i class="fa-solid fa-microphone"></i></div>
+        <p style="color: white; font-size: 1.5rem; margin-top: 2rem;">Listening...</p>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

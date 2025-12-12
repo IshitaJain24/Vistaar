@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+{% block title %}VISTAAR - Application Tracker{% endblock %}
+
+{% block content %}
+<section class="results-section" style="max-width: 600px; margin: 0 auto; min-height: 80vh; padding-top: 10rem !important;">
+    
+    <div class="section-header" style="text-align: center; margin-bottom: 30px;">
+        <h3 style="font-size: 2rem; color: var(--primary);">Track Application Status</h3>
+        <p style="color: var(--text-muted);">Enter your VISTAAR Application ID to view real-time status.</p>
+    </div>
+
+    <div style="background: var(--bg-card); padding: 30px; border-radius: 12px; border: 1px solid var(--border); box-shadow: 0 4px 10px rgba(0,0,0,0.05);">
+        
+        <div style="display: flex; gap: 10px; margin-bottom: 20px;">
+            <input type="text" id="app-id" placeholder="Enter Application ID (e.g. 12345)" 
+                   style="flex: 1; padding: 12px; border: 1px solid var(--border); border-radius: 6px; background: var(--bg-body); color: var(--text-main);">
+            
+            <button onclick="trackStatus()" class="particle-btn" style="background: var(--accent); padding: 12px 20px; font-size: 0.9rem;">
+                Track
+            </button>
+        </div>
+        
+        <div id="status-result" style="margin-top: 20px; display: none; border-top: 1px solid var(--border); padding-top: 20px;">
+            <h4 style="color: var(--primary); margin: 0 0 5px 0;">Status: <span id="res-status" style="color: #10B981;"></span></h4>
+            <p style="color: var(--text-muted); font-size: 0.95rem;">Scheme: <span id="res-scheme"></span></p>
+            
+            <div style="background: var(--nav-pill); height: 8px; border-radius: 4px; margin-top: 15px; overflow: hidden;">
+                <div id="prog-bar" style="height: 100%; background: #10B981; width: 0%; transition: width 0.5s;"></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<script>
+    function trackStatus() {
+        const id = document.getElementById('app-id').value;
+        if(!id) return alert("Please enter a valid Application ID.");
+
+        // Show loading state
+        document.getElementById('res-status').textContent = 'Searching...';
+        document.getElementById('status-result').style.display = 'block';
+
+        fetch('/api/track_status', { 
+            method: 'POST', 
+            headers: {'Content-Type': 'application/json'}, 
+            body: JSON.stringify({app_id: id}) 
+        })
+        .then(r => r.json())
+        .then(d => {
+            if (d.error) {
+                document.getElementById('res-status').textContent = 'Error: Invalid ID';
+                document.getElementById('prog-bar').style.width = '0%';
+                document.getElementById('res-scheme').textContent = 'N/A';
+                document.getElementById('res-status').style.color = 'var(--accent)'; // Highlight error
+                return;
+            }
+
+            document.getElementById('res-status').textContent = d.status;
+            document.getElementById('res-scheme').textContent = d.scheme;
+
+            // Set progress based on status (Mock logic)
+            let progress = 25;
+            if (d.status.includes('Scrutiny')) progress = 50;
+            if (d.status.includes('Approved')) progress = 75;
+            if (d.status.includes('Disbursed')) progress = 100;
+            
+            // Update UI with results
+            document.getElementById('prog-bar').style.width = progress + '%';
+            
+            // Set status text color based on progress
+            let statusColor = 'var(--primary)'; 
+            if (progress === 100) statusColor = '#10B981'; // Green for Disbursed
+            else if (progress === 75) statusColor = 'var(--accent)'; // Orange/Accent for Approved
+            
+            document.getElementById('res-status').style.color = statusColor;
+        });
+    }
+</script>
+{% endblock %}

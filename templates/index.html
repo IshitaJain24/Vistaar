@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="hero-section">
+    <div class="hero-text">
+        <span class="tag">Digital & Inclusive Governance</span>
+        
+        <div class="typewriter-wrapper">
+            <span id="typewriter"></span><span class="cursor"></span>
+        </div>
+        
+        <p style="font-size: 1.1rem; color: var(--text-muted); margin-bottom: 2rem; max-width: 550px;">
+            Bridging the gap between 1,000+ government schemes and the citizens who need them.
+        </p>
+
+        <form id="finder-form" class="search-bar-hero-final">
+            <div class="input-group-row">
+                <label>Age</label>
+                <input type="number" id="age" placeholder="25" required>
+            </div>
+            
+            <div class="input-group-row">
+                <label>Annual Income (₹)</label>
+                <input type="number" id="income" placeholder="200000" required>
+            </div>
+            
+            <div class="input-group-row">
+                <label>State</label>
+                <select id="state">
+                    <option value="Rajasthan">Rajasthan</option>
+                    <option value="Delhi">Delhi</option>
+                    <option value="Maharashtra">Maharashtra</option>
+                    <option value="Uttar Pradesh">Uttar Pradesh</option>
+                </select>
+            </div>
+            
+            <button type="submit" class="particle-btn">
+                Start Discovery <i class="fa-solid fa-arrow-right" style="margin-left: 8px;"></i>
+            </button>
+        </form>
+    </div>
+
+    <div class="stats-card">
+        <div style="display:flex; align-items:center; gap:15px; margin-bottom: 25px;">
+            <div style="background:rgba(0,86,210,0.1); padding:12px; border-radius:12px;">
+                <i class="fa-solid fa-users" style="color:var(--primary); font-size:1.8rem;"></i>
+            </div>
+            <div>
+                <h3 style="font-size:1.8rem; font-weight:800; color:var(--text-main); margin:0;">2.5M+</h3>
+                <span style="color:var(--text-muted); font-size:0.9rem;">Active Citizens</span>
+            </div>
+        </div>
+        <div style="display:flex; align-items:center; gap:15px;">
+            <div style="background:rgba(16,185,129,0.1); padding:12px; border-radius:12px;">
+                <i class="fa-solid fa-check-circle" style="color:#10B981; font-size:1.8rem;"></i>
+            </div>
+            <div>
+                <h3 style="font-size:1.8rem; font-weight:800; color:var(--text-main); margin:0;">94%</h3>
+                <span style="color:var(--text-muted); font-size:0.9rem;">Success Rate</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="lamp-section">
+    <div class="lamp-container">
+        <div class="lamp-source"></div>
+        <div class="lamp-beam"></div>
+    </div>
+    <div class="lamp-text">
+        <h2>About VISTAAR</h2>
+        <p>We are building the digital equalizer for India. By combining AI-driven eligibility checks with on-ground local support, we ensure that no citizen is left behind.</p>
+    </div>
+</section>
+
+<section id="portal" class="results-section">
+    <div id="api-results" class="schemes-grid"></div>
+</section>
+
+{% endblock %}

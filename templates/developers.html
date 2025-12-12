@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="results-section" style="padding-top: 8rem; text-align: center;">
+    <div class="hero-text" style="align-items: center; max-width: 100%; margin-bottom: 3rem;">
+        <span class="tag">The Minds Behind VISTAAR</span>
+        <h1 style="font-size: 3rem; margin-top: 10px; color: var(--text-main);">Meet Our Team</h1>
+    </div>
+
+    <div class="schemes-grid" style="grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem;">
+        {% for member in members %}
+        <div class="scheme-card" style="text-align: center; padding: 3rem 1.5rem;">
+            
+            <div style="
+                width: 90px; height: 90px; 
+                background: {{ member.color }}; 
+                color: white; 
+                border-radius: 50%; 
+                margin: 0 auto 1.5rem; 
+                display: flex; align-items: center; justify-content: center; 
+                font-size: 2.2rem; font-weight: 800;
+                box-shadow: 0 10px 25px -5px {{ member.color }}80;">
+                {{ member.name[0] }}
+            </div>
+            
+            <h3 style="color: var(--text-main); margin-bottom: 0.5rem; font-size: 1.25rem;">{{ member.name }}</h3>
+            <p style="color: var(--text-muted); font-weight: 500; font-size: 0.95rem;">{{ member.role }}</p>
+            
+            <div style="margin-top: 1.5rem; display: flex; gap: 15px; justify-content: center;">
+                <i class="fa-brands fa-linkedin" style="color: var(--text-muted); font-size: 1.3rem; cursor: pointer; transition: 0.3s;"></i>
+                <i class="fa-brands fa-github" style="color: var(--text-muted); font-size: 1.3rem; cursor: pointer; transition: 0.3s;"></i>
+                <i class="fa-solid fa-envelope" style="color: var(--text-muted); font-size: 1.3rem; cursor: pointer; transition: 0.3s;"></i>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

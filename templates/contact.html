@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}VISTAAR - Support Gateway{% endblock %}
+
+{% block content %}
+<section class="results-section" style="max-width: 600px; margin: 0 auto; min-height: 80vh; padding-top: 8rem !important;">
+    
+    <div class="section-header" style="text-align: center; margin-bottom: 20px;">
+        <h3 style="font-size: 2rem; color: var(--primary); margin-bottom: 5px;">Need Help Applying?</h3>
+        <p style="color: var(--text-muted); font-size: 0.95rem;">Access services via Web, App, or SMS.</p>
+    </div>
+
+    <div style="background: var(--bg-card); padding: 25px; border-radius: 12px; border: 1px solid var(--border); box-shadow: 0 4px 6px rgba(0,0,0,0.05);">
+        
+        <h4 style="margin-bottom: 15px; color: var(--accent);"><i class="fa-solid fa-mobile-screen-button"></i> Access via SMS (Low-Connectivity Users)</h4>
+
+        <div style="display:flex; gap:10px; margin-bottom: 25px;">
+            <input type="tel" placeholder="Enter Phone Number (e.g., 9876543210)" style="flex:1; padding:12px; border:1px solid var(--border); border-radius:6px; background:var(--bg-body); color:var(--text-main);">
+            <button onclick="alert('SMS link sent! Thank you for using VISTAAR offline support.');" class="particle-btn" style="background: #10B981; padding: 12px 20px; font-size: 0.9rem;">
+                Send Link
+            </button>
+        </div>
+
+        <h4 style="margin-bottom: 15px; border-top: 1px solid var(--border); padding-top: 15px; color: var(--primary);">Or Submit a Query</h4>
+
+        <form>
+            <div style="margin-bottom: 15px;">
+                <label style="display:block; font-weight:600; margin-bottom:5px;">Query/Grievance</label>
+                <textarea rows="4" style="width:100%; padding:10px; border:1px solid var(--border); border-radius:6px; background:var(--bg-body); color:var(--text-main);"></textarea>
+            </div>
+            <button type="button" class="particle-btn" style="width:100%; padding:12px; background:var(--primary);" onclick="alert('Query Submitted. We will respond within 24 hours.')">Submit Query</button>
+        </form>
+
+        <div style="margin-top:20px; text-align:center; padding-top: 10px; border-top: 1px solid var(--border);">
+            <h4 style="margin-bottom: 5px;">IVR Helpline</h4>
+            <p style="font-size:20px; color:var(--primary); font-weight:bold;"><i class="fa-solid fa-phone-volume"></i> 1800-123-4567</p>
+        </div>
+    </div>
+</section>
+{% endblock %}

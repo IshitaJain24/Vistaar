@@ -66,7 +66,7 @@ document.addEventListener('DOMContentLoaded', function() {
     // --- A. TYPEWRITER EFFECT ---
     const typeEl = document.getElementById('typewriter');
     if(typeEl) {
-        const phrases = ["Live Securely.", "Invest Smartly.", "Grow Together."];
+        const phrases = ["Hello India.", "Namaste Bharat.", "Invest Smartly.", "Grow Together."];
         let pIndex = 0, cIndex = 0, isDeleting = false;
         
         function typeLoop() {

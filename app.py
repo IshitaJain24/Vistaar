@@ -128,10 +128,8 @@ def find_schemes_api():
 @app.route('/developers')
 def developers():
     team_members = [
-        {"name": "Akshat Jain", "role": "Backend Dev", "color": "#0056D2"},
-        {"name": "Chhavi Sharma", "role": "Frontend Dev", "color": "#FF6B00"},
-        {"name": "Khushi Gupta", "role": "Strategy", "color": "#10B981"},
-        {"name": "Aarushi Goyal", "role": "Finance", "color": "#8B5CF6"}
+        {"name": "Akshat Jain", "role": "Strategy and Planning", "color": "#0056D2"},
+        {"name": "Ishita Jain", "role": "Developer", "color": "#8B5CF6"}
     ]
     return render_template('developers.html', members=team_members)
 
